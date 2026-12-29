@@ -15,6 +15,7 @@ html {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  container-type: size;
 }
 body {
   width: 100%;
@@ -25,6 +26,16 @@ body {
 div {
   width: 200%;
   height: 200%;
+}
+/* The root is sized before the body scroller takes up any space.
+   Its blue edges are visible with overlay scrollbars and clipped
+   by the scrollport with classic scrollbars. */
+div::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 100cqw;
+  height: 100cqh;
   border-right: solid blue 4px;
   border-bottom: solid blue 4px;
 }
