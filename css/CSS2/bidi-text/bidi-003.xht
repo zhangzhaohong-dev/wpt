@@ -33,12 +33,13 @@
  <body>
   <p> The following two blocks should be identical, including overflow. (Force bidi: &#x05D0;) </p>
   <div>
+    <!-- The space before PDF survives collapsing. It moves to the
+         start of the reversed run on this line, leaving no gap at PDF. -->
    <p>
-    <span class="control a start"> aaa bbb ccc </span>
-    <span class="control b start"> ddd eee fff </span>
-                                   ggg hhh iii
-    <span class="control a end">   jjj kkk lll </span>
-    <span class="control b end">   mmm nnn ooo </span>
+    <span class="control a start">aaa bbb ccc&nbsp;</span><span
+      class="control b start">&nbsp;ddd eee fff</span> ggg hhh iii<span
+      class="control a end">&nbsp;jjj kkk lll</span><span
+      class="control b end">mmm nnn ooo</span>
    </p>
    <p>
     <span class="test a"> aaa bbb ccc &#x202E; lll kkk jjj </span> iii hhh ggg <span class="test b"> fff eee ddd &#x202C; mmm nnn ooo </span>
