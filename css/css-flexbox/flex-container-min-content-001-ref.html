@@ -133,23 +133,25 @@ body {
 
 
 <!-- 13 row x no-grow x none x smaller -->
+<!-- The automatic minimum clamps the 0.2 basis to min-content,
+     capped by the preferred size when smaller (case 14). -->
 <div class="wrap">
   <div class="row">
-    <div class="item" style="width: 0.2ch">X X</div>
+    <div class="item" style="width: 1ch">X X</div>
   </div>
 </div>
 
 <!-- 14 row x no-grow x smaller x smaller -->
 <div class="wrap">
   <div class="row">
-    <div class="item" style="width: 0.2ch">X X</div>
+    <div class="item" style="width: 0.4ch">X X</div>
   </div>
 </div>
 
 <!-- 15 row x no-grow x larger x smaller -->
 <div class="wrap">
   <div class="row">
-    <div class="item" style="width: 0.2ch">X X</div>
+    <div class="item" style="width: 1ch">X X</div>
   </div>
 </div>
 
@@ -157,7 +159,9 @@ body {
 
 <!-- 16 row x no-shrink x none x harmonious -->
 <div class="wrap">
-  <div class="row">
+  <!-- Add 10px of padding and border to the 1ch content width.
+       The non-shrinking 3ch item overflows this container. -->
+  <div class="row" style="width: calc(1ch + 10px)">
     <div class="item" style="width: 3ch">X X</div>
   </div>
 </div>
@@ -301,7 +305,7 @@ body {
 <!-- 11 col x no-grow x small x larger -->
 <div class="wrap">
   <div class="col">
-    <div class="item" style="height: 0.4em">X</div>
+    <div class="item" style="height: 1em">X</div>
   </div>
 </div>
 
@@ -314,23 +318,25 @@ body {
 
 
 <!-- 13 col x no-grow x none x smaller -->
+<!-- The automatic minimum clamps the 0.2 basis to min-content,
+     capped by the preferred size when smaller (case 14). -->
 <div class="wrap">
   <div class="col">
-    <div class="item" style="height: 0.2em">X</div>
+    <div class="item" style="height: 1em">X</div>
   </div>
 </div>
 
 <!-- 14 col x no-grow x smaller x smaller -->
 <div class="wrap">
   <div class="col">
-    <div class="item" style="height: 0.2em">X</div>
+    <div class="item" style="height: 0.4em">X</div>
   </div>
 </div>
 
 <!-- 15 col x no-grow x larger x smaller -->
 <div class="wrap">
   <div class="col">
-    <div class="item" style="height: 0.2em">X</div>
+    <div class="item" style="height: 1em">X</div>
   </div>
 </div>
 
