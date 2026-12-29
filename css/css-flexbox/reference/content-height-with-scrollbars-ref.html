@@ -6,15 +6,24 @@
     height: 100px;
     overflow:scroll;
 }
-.outer > div, td:nth-child(1) {
+.outer > div {
     background-color: lightgreen;
 }
-td:nth-child(2) {
+.outer > div:nth-child(2) {
     background-color: lightblue;
 }
-table, td {
-    padding: 0;
-    border-spacing: 0;
+/* Two 50px rows fit only when no scrollbar takes up block space. */
+.wrap {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(auto-fill, 50px);
+    grid-auto-columns: 50%;
+}
+.padded {
+    height: auto;
+    max-height: 100px;
+    padding: 10px;
+    grid-auto-columns: 300px;
 }
 </style>
 </head>
@@ -31,16 +40,14 @@ scrollable in any of the test cases below.</p>
   <div style="height: 100%; box-sizing: border-box; border: 5px solid green"></div>
 </div>
 
-<div class="outer">
-  <div style="display:inline-block; height: 50px; width: 50%;"></div><div
-      style="display:inline-block; height: 50px; width: 50%; background-color: lightblue"></div>
+<div class="outer wrap">
+  <div></div>
+  <div></div>
 </div>
-<div class="outer" style="padding: 10px; height: auto">
-  <table style="margin: 0; padding: 0; width: 600px">
-  <tr>
-    <td style="width: 50%; height: 50px"></td>
-    <td style="width: 50%; height: 50px"></td>
-  </tr>
-  </table>
+
+<div class="outer wrap padded">
+  <div></div>
+  <div></div>
+</div>
 </body>
 </html>
