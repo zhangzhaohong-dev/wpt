@@ -4,14 +4,15 @@
 
  <head>
 
-  <title>CSS Test: Collapsing margins - margin-bottom of the last in-flow child block collapsing with its max-height parent block's bottom margin</title>
+  <title>CSS Test: A binding max-height prevents bottom margin collapse</title>
 
   <link rel="author" title="Gérard Talbot" href="http://www.gtalbot.org/BrowserBugsSection/css21testsuite/" />
   <link rel="author" title="Bruno Fassino" href="http://www.brunildo.org/" />
   <link rel="help" href="http://www.w3.org/TR/CSS21/box.html#collapsing-margins" />
+  <link rel="help" href="https://www.w3.org/TR/CSS22/visudet.html#min-max-heights" />
   <link rel="match" href="margin-collapse-038-ref.xht" />
 
-  <meta content="The 'max-height' of a parent block element should have no influence over whether such parent block element's bottom margin is adjoining to its last child's bottom margin. In such situation, the bottom margin of the parent block element and the bottom margin of its last child should collapse as long as such parent block element has no bottom padding and has no bottom border." name="assert" />
+  <meta name="assert" content="When max-height reduces the parent’s auto height, the last child’s bottom margin does not collapse with the parent’s bottom margin." />
 
   <style type="text/css"><![CDATA[
   body {margin: 8px;}
@@ -21,7 +22,7 @@
   div#reference-overlapped-red
   {
   background-color: red;
-  height: 200px;
+  height: 100px;
   left: 8px;
   position: absolute;
   right: 8px;
@@ -55,7 +56,7 @@
 
  <body>
 
-  <p>Test passes if there is a tall filled green rectangle across the page and <strong>no red</strong>.</p>
+  <p>Test passes if there is a 100px tall filled green rectangle across the page and <strong>no red</strong>.</p>
 
   <div id="reference-overlapped-red"></div>
 
@@ -65,9 +66,7 @@
     </div>
   </div>
 
-  <!--
-  #last-child's margin-bottom should collapse with #parent-with-max-height's margin-bottom: max(0px, 100px) = 100px
-  -->
+  <!-- The constrained parent is 99px tall. The grandparent adds a 1px bottom border. -->
 
  </body>
 </html>
