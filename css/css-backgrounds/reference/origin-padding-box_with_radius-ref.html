@@ -19,9 +19,13 @@
       border: 16px solid rgba(60, 150, 255, 0.4);
       height: 256px;
       width: 482px;
+      /* Offset the image from the outer border to the padding edge. */
+      background-image: url("../background-origin/support/yellow-orange-blue-160x160.png");
+      background-origin: border-box;
+      background-position: 16px 16px;
     }
   </style>
 
-<div class="light-blue-border"><img src="../background-origin/support/yellow-orange-blue-160x160.png" style="position: relative; z-index: -1;" alt="Image download support must be enabled"></div><br>
+<div class="light-blue-border" style="background-repeat: no-repeat"></div><br>
 
-<div class="light-blue-border" style="background-image: url('../background-origin/support/yellow-orange-blue-160x160.png'); margin-top: 8px;"></div>
+<div class="light-blue-border" style="margin-top: 8px"></div>
