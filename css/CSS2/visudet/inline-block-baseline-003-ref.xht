@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+ <head>
+  <title>Vertical-align: baseline of an inline-block depends on 'overflow'</title>
+
+  <link rel="author" title="Bert Bos" href="mailto:bert@w3.org" />
+
+
+  <style type="text/css"><![CDATA[
+  body {background: white; color: black; font-size: 15px}
+  p {white-space: nowrap; line-height: 5}
+  /* Use a zero-height baseline anchor with no baseline from its contents.
+     Raise the word by the test box height plus the 0.2em bottom margin. */
+  p > span {display: inline-block; height: 0; contain: layout}
+  span > span {display: block; position: relative; top: -2.2em;
+    height: 2em; overflow: clip; line-height: 1}
+  ]]></style>
+ </head>
+
+ <body>
+   <p>
+     These <span><span>words</span></span> sit above the surrounding text.
+   </p>
+ </body>
+</html>

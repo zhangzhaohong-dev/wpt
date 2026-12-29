@@ -6,9 +6,9 @@
   <title>Vertical-align: baseline of an inline-block depends on 'overflow'</title>
 
   <link rel="help" href="http://www.w3.org/TR/CSS22/visudet.html#leading" title="10.8.1 Leading and half-leading" />
-  <link rel="help" href="http://www.w3.org/TR/CSS22/changes.html#s.10.8.1" title="C.1 Changes since the Recommendation of 7 June 2011" />
-  <meta name="assert" content="The baseline of an inline-block whose ‘overflow’ property has a computed value not equal to ‘visible’ is the higher of either its bottom margin edge or the baseline of its last line box in the normal flow, unless it has no in-flow line boxes, in which case its baseline is the bottom margin edge." />
-  <link rel="match" href="inline-block-baseline-001-ref.xht" />
+  <link rel="help" href="https://drafts.csswg.org/css-align-3/#baseline-export" />
+  <meta name="assert" content="The default baseline of an inline-block scroll container is its bottom margin edge even when its last line is higher." />
+  <link rel="match" href="inline-block-baseline-005-ref.xht" />
   <link rel="author" title="Bert Bos" href="mailto:bert@w3.org" />
 
 
@@ -23,7 +23,7 @@
 
  <body>
    <p>
-     All the <span>&nbsp;<br />words</span> are aligned on the same baseline.
+     These <span>&nbsp;<br />words</span> sit above the surrounding text.
    </p>
  </body>
 </html>
